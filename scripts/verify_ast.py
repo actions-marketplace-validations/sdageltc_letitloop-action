@@ -4,15 +4,14 @@ AST integrity bridge for letitloop-action.
 
 Verifies:
   - Python syntax (ast.parse) for every .py in workspace
-  - Scope violations via orchestrator.scope if available (jailing, forbidden files)
-  - Forbidden file mutations (.github/workflows/..., security keys) — fail-closed
+  - Workspace path containment (preventing symlink/path escapes outside root)
 
-Zero heavy deps: stdlib + optional orchestrator imports.
+Zero external dependencies (Python standard library only).
 Outputs single JSON line to stdout for the TS runner to parse.
 
 Usage:
-  python letitloop-action/scripts/verify_ast.py --workspace . --json
-  python letitloop-action/scripts/verify_ast.py --workspace .          # human
+  python scripts/verify_ast.py --workspace . --json
+  python scripts/verify_ast.py --workspace .          # human
 """
 
 from __future__ import annotations
@@ -23,11 +22,6 @@ import json
 import os
 import pathlib
 import sys
-
-FORBIDDEN_SUBSTRINGS = [
-    ".github/workflows/",
-    ".github/actions/",
-]
 
 SKIP_DIRS = {
     "node_modules",

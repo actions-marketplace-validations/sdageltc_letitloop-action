@@ -28,7 +28,9 @@ jobs:
       - name: Self-Dogfooding LetItLoop Action Verification Gate
         uses: ./
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          strict-ast: 'true'
-          test-command: 'npm test'
-          auto-install-engine: 'false'
+          token: ${{ secrets.GITHUB_TOKEN }}
+          mode: 'gate'
+          wal-dir: '.bench_wal'
+          workspace: '.'
+          fail-closed: 'true'
+          comment: 'false'

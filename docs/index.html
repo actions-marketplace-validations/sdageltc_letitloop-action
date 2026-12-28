@@ -567,9 +567,11 @@
       - <span style="color: #38bdf8;">name</span>: Execute LetItLoop Gate
         <span style="color: #38bdf8;">uses</span>: sdageltc/letitloop-action@v2
         <span style="color: #38bdf8;">with</span>:
-          <span style="color: #34d399;">strict_ast</span>: <span style="color: #facc15;">true</span>
-          <span style="color: #34d399;">require_proof_receipt</span>: <span style="color: #facc15;">true</span>
-          <span style="color: #34d399;">fail_on_undeclared_outputs</span>: <span style="color: #facc15;">true</span></code></pre>
+          <span style="color: #34d399;">token</span>: <span style="color: #facc15;">${{ secrets.GITHUB_TOKEN }}</span>
+          <span style="color: #34d399;">mode</span>: <span style="color: #facc15;">'gate'</span>
+          <span style="color: #34d399;">wal-dir</span>: <span style="color: #facc15;">'.bench_wal'</span>
+          <span style="color: #34d399;">workspace</span>: <span style="color: #facc15;">'.'</span>
+          <span style="color: #34d399;">fail-closed</span>: <span style="color: #facc15;">'true'</span></code></pre>
       </div>
     </div>
 
@@ -578,26 +580,26 @@
     <div class="section-head pad">
       <div class="section-kicker">Core Protections</div>
       <h2 class="section-title">CI Security & Conformance Features</h2>
-      <p class="section-sub">Autonomous defense against broken AST nodes, runaway file modifications, and unverified AI code.</p>
+      <p class="section-sub">Deterministic verification of Python AST syntax and LILWAL02 Write-Ahead Log frame checksums.</p>
     </div>
 
     <div class="bento-grid">
       <div class="bento-box">
         <div class="bento-tag">FEATURE 01</div>
         <h3 class="bento-h">Strict AST Syntax Gate</h3>
-        <p class="bento-p">Runs Python AST parser across every modified file in the PR diff. Rejects syntax errors, unbalanced brackets, and broken tokens before test runs.</p>
+        <p class="bento-p">Runs Python AST parser across every Python file in the workspace. Rejects syntax errors, unbalanced brackets, and broken tokens before deployment.</p>
       </div>
 
       <div class="bento-box">
         <div class="bento-tag">FEATURE 02</div>
-        <h3 class="bento-h">HMAC Receipt Verification</h3>
-        <p class="bento-p">Validates the cryptographic seal of <code>.bench_wal/proof_receipt.json</code> to prove that tests and benchmarks were physically executed.</p>
+        <h3 class="bento-h">LILWAL02 Frame Verification</h3>
+        <p class="bento-p">Validates CRC32 checksums and byte-length headers across <code>.wal.jsonl</code> Write-Ahead Log files in the configured WAL directory.</p>
       </div>
 
       <div class="bento-box">
         <div class="bento-tag">FEATURE 03</div>
-        <h3 class="bento-h">Undeclared Output Fencing</h3>
-        <p class="bento-p">Fails closed if the agent writes files outside its declared output scope, preventing unauthorized modifications to workflow files or configs.</p>
+        <h3 class="bento-h">Workspace Path Containment</h3>
+        <p class="bento-p">Fails closed if scanned Python paths resolve outside the workspace root directory.</p>
       </div>
 
       <div class="bento-box">
